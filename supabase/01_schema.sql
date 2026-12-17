@@ -1,0 +1,17 @@
+-- Run in a new Supabase project SQL editor. Session approval is server enforced.
+create table public.device_sessions(user_id uuid not null references auth.users on delete cascade, session_id uuid not null, label text not null, status text not null check(status in ('pending','approved','revoked')), created_at timestamptz default now(), primary key(user_id,session_id));
+create table public.nutrition_journals(user_id uuid primary key references auth.users on delete cascade, journal jsonb not null default '{"items":[],"goals":{"cal":0,"pro":0}}');
+alter table public.device_sessions enable row level security;
+alter table public.nutrition_journals enable row level security;
+revoke all on public.device_sessions from anon, authenticated;
+revoke all on public.nutrition_journals from anon, authenticated;
+create function public.is_approved() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.device_sessions where user_id=auth.uid() and session_id=(auth.jwt()->>'session_id')::uuid and status='approved') $$;
+create function public.request_device(device_label text) returns text language plpgsql security definer set search_path='' as $$ declare u uuid:=auth.uid(); s uuid:=(auth.jwt()->>'session_id')::uuid; result text; begin if u is null or s is null then raise exception 'Authentication required'; end if; perform pg_advisory_xact_lock(pg_catalog.hashtextextended(u::text,0)); insert into public.device_sessions(user_id,session_id,label,status) values(u,s,left(coalesce(device_label,'Browser'),100),case when exists(select 1 from public.device_sessions where user_id=u) then 'pending' else 'approved' end) on conflict do nothing; select status into result from public.device_sessions where user_id=u and session_id=s; return result; end $$;
+create function public.list_devices() returns table(session_id uuid,label text,status text,created_at timestamptz) language sql security definer set search_path='' as $$ select d.session_id,d.label,d.status,d.created_at from public.device_sessions d where d.user_id=auth.uid() and public.is_approved() order by d.created_at desc $$;
+create function public.decide_device(target uuid, allow_access boolean) returns void language plpgsql security definer set search_path='' as $$ begin if not public.is_approved() then raise exception 'Not authorized'; end if; if target=(auth.jwt()->>'session_id')::uuid then raise exception 'Cannot revoke current session'; end if; update public.device_sessions set status=case when allow_access then 'approved' else 'revoked' end where user_id=auth.uid() and session_id=target and (not allow_access or status='pending'); end $$;
+revoke all on function public.is_approved(),public.request_device(text),public.list_devices(),public.decide_device(uuid,boolean) from public,anon;
+grant execute on function public.is_approved(),public.request_device(text),public.list_devices(),public.decide_device(uuid,boolean) to authenticated;
+grant select,insert,update on public.nutrition_journals to authenticated;
+create policy journal_read on public.nutrition_journals for select to authenticated using(user_id=auth.uid() and public.is_approved());
+create policy journal_insert on public.nutrition_journals for insert to authenticated with check(user_id=auth.uid() and public.is_approved());
+create policy journal_update on public.nutrition_journals for update to authenticated using(user_id=auth.uid() and public.is_approved()) with check(user_id=auth.uid() and public.is_approved());
