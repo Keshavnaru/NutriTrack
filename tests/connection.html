@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>NutriTrack Connection Test</title>
+</head>
+<body>
+    <h1>NutriTrack Connection Test</h1>
+    <pre id="result">Connecting to Supabase...</pre>
+
+    <script type="module">
+        const result = document.getElementById("result");
+
+        try {
+            const { supabase } =
+                await import("../js/supabase.js");
+
+            const { error } = await supabase.auth.signInWithPassword({
+                email: "connection-test@example.invalid",
+                password: "InvalidTestPassword123!"
+            });
+
+            if (error?.code === "invalid_credentials") {
+                result.textContent =
+                    "PASS: Supabase Auth is reachable.";
+            } else {
+                result.textContent =
+                    "CHECK: " +
+                    (error?.message ?? "Unexpected response");
+            }
+        } catch (error) {
+            result.textContent = "FAIL: " + error.message;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(
+        ellipse at top, #1b3928, #091711 65%
+    );
+    color: #edf8f0;
+    font-family: system-ui, sans-serif;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    background: #12251c;
+    border: 1px solid #294437;
+    border-radius: 28px;
+    box-shadow: 0 24px 80px #0005;
+}
+
+.brand {
+    color: #9be8b0;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.tagline {
+    color: #9bb5a5;
+    font-size: 14px;
+    margin-bottom: 36px;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: #b3c9bb;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #091711;
+    color: white;
+    border: 1px solid #355344;
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: 2px solid #9be8b0;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #9be8b0;
+    color: #10291b;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.secondary {
+    background: transparent;
+    color: #9be8b0;
+    margin-top: 12px;
+    border: 1px solid #355344;
+}
+
+#message {
+    color: #c5e8cf;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    color: #9bb5a5;
+    font-size: 12px;
+    margin-top: 28px;
+    line-height: 1.8;
+}
+#device-panel {
+    margin-top: 24px;
+    border-top: 1px solid #355344;
+    padding-top: 20px;
+}
+
+#device-panel h2 {
+    font-size: 20px;
+}
+
+.device-card {
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #091711;
+    border: 1px solid #355344;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+}
+
+.device-card p {
+    font-size: 13px;
+    color: #b3c9bb;
+}
+
+.device-card button {
+    margin-top: 8px;
+}
+
+.device-card .danger {
+    background: #402323;
+    color: #ffb4b4;
+}
+
+.device-status {
+    color: #9be8b0;
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 700;
+}

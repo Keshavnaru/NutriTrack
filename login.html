@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#091711" />
+    <title>NutriTrack | Account</title>
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body>
+    <main class="auth-card">
+      <div class="brand">NutriTrack.</div>
+      <p class="tagline">Fuel your body. Track your progress.</p>
+
+      <h1 id="heading">Welcome back</h1>
+
+      <form id="auth-form">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        />
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          required
+        />
+
+        <button id="submit" type="submit">Sign in</button>
+      </form>
+
+      <button id="toggle" class="secondary">Create an account</button>
+
+      <button id="refresh" class="secondary" hidden>
+        Check approval status
+      </button>
+
+      <button id="logout" class="secondary" hidden>Sign out</button>
+
+      <p id="message" role="status" aria-live="polite"></p>
+      <section id="device-panel" hidden>
+        <h2>Authorized devices</h2>
+
+        <p class="tagline">
+          Manage which sessions can access your nutrition journal.
+        </p>
+
+        <div id="device-list"></div>
+
+        <button id="refresh-devices" class="secondary">Refresh devices</button>
+      </section>
+
+      <footer>
+        NutriTrack &copy; 2026<br />
+        Private nutrition tracking.
+      </footer>
+    </main>
+
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>
