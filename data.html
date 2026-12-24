@@ -52,7 +52,8 @@
         <h1>Data &amp; backup.</h1>
 
         <p class="muted">
-            Download and manage your nutrition history.
+            Download, restore and manage
+            your nutrition history.
         </p>
 
     </section>
@@ -88,12 +89,13 @@
         <h2>Export nutrition history</h2>
 
         <p class="muted">
-            Download your food records for use in
-            Microsoft Excel, Google Sheets or other
-            spreadsheet applications.
+            Download your food records for
+            Excel or Google Sheets.
         </p>
 
-        <label for="export-period">Export period</label>
+        <label for="export-period">
+            Export period
+        </label>
 
         <select id="export-period">
             <option value="all">All records</option>
@@ -131,10 +133,47 @@
             Download JSON backup
         </button>
 
+    </section>
+
+    <section class="card">
+
+        <span class="file-type">RESTORE</span>
+
+        <h2>Restore nutrition records</h2>
+
         <p class="muted">
-            Backup restoration will be available
-            in a future update.
+            Import an existing JSON backup without
+            intentionally replacing your current
+            food entries.
         </p>
+
+        <div class="backup-details">
+            <p>✓ Backup validation</p>
+            <p>✓ Duplicate detection</p>
+            <p>✓ Import preview</p>
+            <p>✓ Optional goal restoration</p>
+        </div>
+
+        <a href="restore.html" class="account-link">
+            Restore JSON backup
+        </a>
+
+    </section>
+
+    <section class="card">
+
+        <span class="file-type">MIGRATION</span>
+
+        <h2>Moving from NutriTrack 1.0?</h2>
+
+        <p class="muted">
+            Transfer your original nutrition history
+            into your cloud-connected account.
+        </p>
+
+        <a href="restore.html" class="account-link">
+            Migrate original records
+        </a>
 
     </section>
 
@@ -150,7 +189,7 @@
         <p class="muted">
             Passwords, authentication tokens and
             device authorization records are not
-            included in these exports.
+            included in exports.
         </p>
 
     </section>

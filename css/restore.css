@@ -1,0 +1,135 @@
+
+/* NutriTrack — Restore and Migration */
+
+.restore-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.restore-stat {
+    min-width: 0;
+    padding: 18px;
+
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.restore-stat p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 0;
+}
+
+.restore-stat strong {
+    color: var(--accent);
+    font-size: clamp(24px, 4vw, 36px);
+    overflow-wrap: anywhere;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 14px;
+
+    background: var(--background);
+    color: var(--text);
+
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+
+    margin-bottom: 12px;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--accent);
+    color: var(--accent-text);
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 10px;
+    margin-right: 10px;
+
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.restore-option {
+    padding: 16px;
+    margin: 20px 0;
+
+    background: var(--surface-alt);
+    border-radius: 14px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    margin: 18px 0;
+
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    margin: 0;
+
+    accent-color: var(--accent);
+}
+
+.restore-notice {
+    padding: 16px;
+    margin: 16px 0;
+
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#source-name {
+    overflow-wrap: anywhere;
+}
+
+#restore-message {
+    color: var(--accent);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#restore-message[data-kind="error"] {
+    color: var(--danger);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .restore-grid {
+        gap: 8px;
+    }
+
+    .restore-stat {
+        padding: 12px;
+    }
+
+    .restore-stat p {
+        font-size: 12px;
+    }
+}

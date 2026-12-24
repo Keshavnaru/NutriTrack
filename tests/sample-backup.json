@@ -1,0 +1,32 @@
+
+{
+    "application": "NutriTrack",
+    "backupVersion": 1,
+    "items": [
+        {
+            "id": "migration-test-001",
+            "date": "2026-12-24",
+            "name": "TEST - Chicken breast",
+            "cal": 330,
+            "pro": 62
+        },
+        {
+            "id": "migration-test-002",
+            "date": "2026-12-24",
+            "name": "TEST - Protein shake",
+            "cal": 220,
+            "pro": 30
+        },
+        {
+            "id": "migration-test-003",
+            "date": "2026-12-24",
+            "name": "TEST - Banana",
+            "cal": 105,
+            "pro": 1.3
+        }
+    ],
+    "goals": {
+        "cal": 2500,
+        "pro": 180
+    }
+}

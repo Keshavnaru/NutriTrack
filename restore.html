@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#101210">
+
+    <title>NutriTrack | Restore Data</title>
+
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/restore.css">
+
+    <script type="module" src="js/theme.js"></script>
+</head>
+
+<body>
+
+<main id="restore-page" hidden>
+
+    <header class="page-header">
+        <div>
+            <a href="dashboard.html" class="brand">
+                nutritrack.
+            </a>
+
+            <p class="muted">Data recovery</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="data.html" class="account-link">
+                Data &amp; backup
+            </a>
+
+            <a href="login.html" class="account-link">
+                Account
+            </a>
+        </div>
+    </header>
+
+    <section class="welcome">
+        <p class="eyebrow">YOUR DATA. YOUR CONTROL.</p>
+
+        <h1>Restore your history.</h1>
+
+        <p class="muted">
+            Import your previous nutrition records
+            into your current account.
+        </p>
+
+        <p id="restore-account" class="muted"></p>
+    </section>
+
+    <section class="card">
+
+        <p class="eyebrow">BACKUP RESTORATION</p>
+
+        <h2>Import JSON backup</h2>
+
+        <p class="muted">
+            Select a backup from NutriTrack 1.0
+            or NutriTrack 2.0.
+        </p>
+
+        <label for="backup-file">
+            Choose backup file
+        </label>
+
+        <input id="backup-file"
+               type="file"
+               accept=".json,application/json">
+
+        <p class="muted">
+            Maximum file size: 10 MB.
+        </p>
+
+        <button id="preview-file" type="button">
+            Validate and preview backup
+        </button>
+
+    </section>
+
+    <section class="card">
+
+        <p class="eyebrow">LEGACY MIGRATION</p>
+
+        <h2>NutriTrack 1.0 records</h2>
+
+        <p class="muted">
+            Search this browser for nutrition
+            records saved by the original app.
+        </p>
+
+        <button id="scan-legacy"
+                type="button"
+                class="secondary">
+            Scan for original records
+        </button>
+
+        <p id="legacy-message"
+           class="muted"
+           role="status"></p>
+
+    </section>
+
+    <section id="import-preview"
+             class="card"
+             hidden>
+
+        <p class="eyebrow">IMPORT PREVIEW</p>
+
+        <h2 id="source-name">Backup validated</h2>
+
+        <div class="restore-grid">
+
+            <article class="restore-stat">
+                <p>Existing cloud entries</p>
+                <strong id="existing-count">0</strong>
+            </article>
+
+            <article class="restore-stat">
+                <p>Backup entries</p>
+                <strong id="incoming-count">0</strong>
+            </article>
+
+            <article class="restore-stat">
+                <p>New entries</p>
+                <strong id="added-count">0</strong>
+            </article>
+
+            <article class="restore-stat">
+                <p>Duplicates skipped</p>
+                <strong id="duplicate-count">0</strong>
+            </article>
+
+            <article class="restore-stat">
+                <p>Conflicts skipped</p>
+                <strong id="conflict-count">0</strong>
+            </article>
+
+            <article class="restore-stat">
+                <p>Entries removed</p>
+                <strong>0</strong>
+            </article>
+
+        </div>
+
+        <div class="restore-option">
+
+            <label class="checkbox-label">
+                <input id="restore-goals"
+                       type="checkbox">
+
+                <span>
+                    Restore nutrition goals
+                    from this backup
+                </span>
+            </label>
+
+            <p id="backup-goals"
+               class="muted"></p>
+
+        </div>
+
+        <div class="restore-notice">
+            Existing entries will be preserved.
+            Conflicting identifiers will be skipped.
+            Original local records will not be deleted.
+        </div>
+
+        <button id="safety-backup"
+                type="button"
+                class="secondary">
+            Download current cloud backup
+        </button>
+
+        <label class="checkbox-label">
+            <input id="backup-confirmed"
+                   type="checkbox">
+
+            <span>
+                I have saved a backup of my
+                current cloud records.
+            </span>
+        </label>
+
+        <button id="confirm-import"
+                type="button"
+                disabled>
+            Confirm and import
+        </button>
+
+        <button id="cancel-import"
+                type="button"
+                class="secondary">
+            Cancel import
+        </button>
+
+    </section>
+
+    <p id="restore-message"
+       role="status"
+       aria-live="polite"></p>
+
+    <footer>
+        NutriTrack 2.0 &copy; 2026
+    </footer>
+
+</main>
+
+<p id="status" role="status" aria-live="polite">
+    Verifying your session...
+</p>
+
+<script type="module" src="js/restore.js"></script>
+<script type="module" src="js/navigation.js"></script>
+
+</body>
+</html>

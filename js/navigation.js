@@ -84,6 +84,7 @@ function createIcon(name) {
         );
 
         path.setAttribute("d", shape);
+
         svg.append(path);
     }
 
@@ -98,12 +99,18 @@ function initializeNavigation() {
         "dashboard.html",
         "analytics.html",
         "settings.html",
-        "data.html"
+        "data.html",
+        "restore.html"
     ];
 
     if (!supportedPages.includes(currentPage)) {
         return;
     }
+
+    const activePage =
+        currentPage === "restore.html"
+            ? "data.html"
+            : currentPage;
 
     const main = document.querySelector("main");
 
@@ -128,11 +135,15 @@ function initializeNavigation() {
 
         link.href = page.href;
 
-        if (page.href === currentPage) {
+        if (page.href === activePage) {
             link.setAttribute(
                 "aria-current",
-                "page"
+                currentPage === "restore.html"
+                    ? "location"
+                    : "page"
             );
+
+            link.style.color = "var(--accent)";
         }
 
         const iconContainer =
