@@ -1,0 +1,116 @@
+
+/* NutriTrack — Universal Navigation */
+
+.nt-navigation-space {
+    padding-bottom: calc(
+        120px + env(safe-area-inset-bottom, 0px)
+    );
+}
+
+.nt-navigation {
+    position: fixed;
+    bottom: max(
+        12px,
+        env(safe-area-inset-bottom, 0px)
+    );
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(950px, calc(100% - 24px));
+
+    display: grid;
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 4px;
+    padding: 10px 6px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: 0 8px 30px #00000022;
+    z-index: 100;
+}
+
+.nt-navigation a {
+    min-width: 0;
+    min-height: 52px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    color: var(--muted);
+    text-decoration: none;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.nt-navigation a[aria-current="page"] {
+    color: var(--accent);
+}
+
+.nt-navigation a:hover {
+    color: var(--accent);
+}
+
+.nt-navigation a:focus-visible {
+    outline: 2px solid var(--accent);
+    border-radius: 8px;
+}
+
+.nt-nav-icon {
+    width: 24px;
+    height: 24px;
+
+    display: grid;
+    place-items: center;
+}
+
+.nt-nav-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.nt-nav-add .nt-nav-icon {
+    width: 36px;
+    height: 36px;
+
+    background: var(--accent);
+    color: var(--accent-text);
+
+    border-radius: 12px;
+}
+
+.nt-nav-add .nt-nav-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+@media (max-width: 400px) {
+    .nt-navigation {
+        gap: 2px;
+        padding: 8px 4px;
+    }
+
+    .nt-navigation a {
+        font-size: 10px;
+    }
+}
+
+@media (max-height: 450px)
+and (orientation: landscape) {
+    .nt-navigation {
+        padding: 4px;
+    }
+
+    .nt-navigation a {
+        flex-direction: row;
+        min-height: 40px;
+    }
+}
