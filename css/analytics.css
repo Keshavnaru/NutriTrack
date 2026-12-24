@@ -1,0 +1,182 @@
+
+/* NutriTrack 2.0 — Nutrition Analytics */
+
+.period-controls,
+.metric-controls {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.period-controls {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+}
+
+.metric-controls {
+    grid-template-columns: 1fr 1fr;
+}
+
+.period-controls button,
+.metric-controls button {
+    min-width: 0;
+    padding: 12px 6px;
+    background: var(--background);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.period-controls button[aria-pressed="true"],
+.metric-controls button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.analytics-grid .card {
+    margin: 0;
+}
+
+.stat-card h2 {
+    color: var(--accent);
+    font-size: clamp(22px, 4vw, 36px);
+    overflow-wrap: anywhere;
+}
+
+.stat-card p {
+    min-height: 42px;
+    margin-top: 0;
+}
+
+.chart-container {
+    width: 100%;
+    overflow-x: auto;
+    padding: 12px 0;
+}
+
+#chart {
+    display: block;
+    width: 100%;
+    min-width: 340px;
+    height: auto;
+}
+
+.chart-grid-line {
+    stroke: var(--border);
+    stroke-width: 1;
+}
+
+.chart-axis-label {
+    fill: var(--muted);
+    font-size: 14px;
+}
+
+.chart-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart-point {
+    fill: var(--accent);
+}
+
+.chart-goal {
+    stroke: var(--goal);
+    stroke-width: 2;
+    stroke-dasharray: 7 5;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 16px 0;
+    font-size: 13px;
+}
+
+.consumption-legend {
+    color: var(--accent);
+}
+
+.goal-legend {
+    color: var(--goal);
+}
+
+#goal-rate {
+    color: var(--accent);
+    font-size: 36px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 14px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+td {
+    color: var(--text);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+#refresh-data {
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .analytics-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .period-controls button {
+        font-size: 11px;
+    }
+
+    th,
+    td {
+        font-size: 12px;
+        padding: 12px 6px;
+    }
+}
+
+@media (max-width: 350px) {
+    .period-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101210" />
+
+    <title>NutriTrack | Analytics</title>
+
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/analytics.css" />
+
+    <script type="module" src="js/theme.js"></script>
+  </head>
+
+  <body>
+    <main id="analytics" hidden>
+      <header class="page-header">
+        <div>
+          <a href="dashboard.html" class="brand"> nutritrack. </a>
+          <p class="muted">Nutrition intelligence</p>
+        </div>
+
+        <div class="header-actions">
+          <a href="settings.html" class="account-link"> Appearance </a>
+          <a href="login.html" class="account-link"> Account </a>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <p class="eyebrow">YOUR PERFORMANCE</p>
+        <h1>Your progress.</h1>
+        <p class="muted">Understand your nutrition habits over time.</p>
+      </section>
+
+      <section class="card">
+        <label>Tracking period</label>
+
+        <div class="period-controls" role="group" aria-label="Tracking period">
+          <button type="button" data-period="7" aria-pressed="true">
+            7 days
+          </button>
+
+          <button type="button" data-period="30" aria-pressed="false">
+            30 days
+          </button>
+
+          <button type="button" data-period="180" aria-pressed="false">
+            6 months
+          </button>
+
+          <button type="button" data-period="365" aria-pressed="false">
+            1 year
+          </button>
+        </div>
+
+        <label>Nutrition metric</label>
+
+        <div class="metric-controls" role="group" aria-label="Nutrition metric">
+          <button type="button" data-metric="cal" aria-pressed="true">
+            Calories
+          </button>
+
+          <button type="button" data-metric="pro" aria-pressed="false">
+            Protein
+          </button>
+        </div>
+
+        <p id="period-label" class="muted"></p>
+      </section>
+
+      <section class="analytics-grid">
+        <article class="card stat-card">
+          <p class="muted">Average per tracked day</p>
+          <h2 id="average">0</h2>
+        </article>
+
+        <article class="card stat-card">
+          <p class="muted">Highest day</p>
+          <h2 id="highest">0</h2>
+        </article>
+
+        <article class="card stat-card">
+          <p class="muted">Period total</p>
+          <h2 id="total">0</h2>
+        </article>
+
+        <article class="card stat-card">
+          <p class="muted">Days tracked</p>
+          <h2 id="tracked">0</h2>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2 id="chart-title">Calorie trends</h2>
+
+        <div class="chart-container">
+          <svg
+            id="chart"
+            viewBox="0 0 800 320"
+            role="img"
+            aria-label="Nutrition trends"
+          ></svg>
+        </div>
+
+        <div class="chart-legend">
+          <span class="consumption-legend"> ● Consumption </span>
+
+          <span class="goal-legend"> ┄ Daily goal </span>
+        </div>
+
+        <p id="chart-details" class="muted"></p>
+      </section>
+
+      <section class="card">
+        <p class="eyebrow">PERSONAL TARGETS</p>
+
+        <h2>Goal achievement</h2>
+
+        <h2 id="goal-rate">—</h2>
+
+        <progress
+          id="goal-progress"
+          value="0"
+          max="100"
+          aria-label="Goal achievement"
+        ></progress>
+
+        <p id="goal-details" class="muted"></p>
+      </section>
+
+      <section class="card">
+        <h2>Recent daily totals</h2>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Calories</th>
+                <th>Protein</th>
+              </tr>
+            </thead>
+
+            <tbody id="daily-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <button id="refresh-data" type="button">Refresh cloud data</button>
+
+      <footer>NutriTrack 2.0 &copy; 2026</footer>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <a href="dashboard.html">
+          <span class="nav-icon">⌂</span>
+          Today
+        </a>
+
+        <a href="analytics.html" aria-current="page">
+          <span class="nav-icon">▥</span>
+          Insights
+        </a>
+
+        <a href="dashboard.html#log-food" class="nav-add">
+          <span class="nav-icon">+</span>
+          Log food
+        </a>
+
+        <a href="dashboard.html#goals">
+          <span class="nav-icon">◎</span>
+          Goals
+        </a>
+
+        <a href="settings.html">
+          <span class="nav-icon">⚙</span>
+          Settings
+        </a>
+      </nav>
+    </main>
+
+    <p id="status" role="status" aria-live="polite">
+      Verifying your session...
+    </p>
+
+    <script type="module" src="js/analytics.js"></script>
+  </body>
+</html>
