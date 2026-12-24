@@ -1,75 +1,96 @@
 
-:root {
-    color-scheme: dark;
-    --background: #091711;
-    --surface: #12251c;
-    --accent: #9be8b0;
-    --text: #edf8f0;
-    --muted: #9bb5a5;
-    --border: #294437;
-}
+/* NutriTrack 2.0 — Premium Dashboard */
 
-* {
-    box-sizing: border-box;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font-family: system-ui, sans-serif;
-    min-height: 100dvh;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-bottom: 110px;
 }
 
 main {
     max-width: 1000px;
     margin: auto;
-    padding: 24px;
+    padding: 24px 24px 120px;
 }
 
-header {
+.page-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
     flex-wrap: wrap;
+    gap: 16px;
     margin-bottom: 32px;
 }
 
 .brand {
-    font-size: 32px;
-    font-weight: 800;
     color: var(--accent);
-    letter-spacing: -1.5px;
+    font-size: 34px;
+    font-weight: 850;
+    letter-spacing: -2px;
+    text-decoration: none;
+}
+
+.header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.account-link {
+    display: inline-block;
+    padding: 10px 14px;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.account-link:hover {
+    background: var(--surface-alt);
 }
 
 .muted {
     color: var(--muted);
     font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-.account-link {
+.eyebrow {
     color: var(--accent);
-    text-decoration: none;
-    border: 1px solid var(--border);
-    padding: 12px 16px;
-    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
 .welcome {
     margin-bottom: 24px;
 }
 
-h1 {
-    font-size: clamp(24px, 5vw, 36px);
+.welcome h1 {
+    font-size: clamp(32px, 6vw, 48px);
+    letter-spacing: -1.5px;
+    margin: 8px 0;
 }
 
-h2 {
-    margin-top: 0;
+.welcome input {
+    max-width: 260px;
+}
+
+.card {
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    padding: 24px;
+    margin-bottom: 18px;
+    scroll-margin-top: 20px;
+}
+
+.card h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
 }
 
 .summary {
@@ -78,78 +99,197 @@ h2 {
     gap: 16px;
 }
 
-.card {
-    padding: 24px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    margin-bottom: 20px;
+/* Calorie progress */
+
+.calorie-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
-.summary .card h2 {
-    font-size: clamp(26px, 5vw, 40px);
+.calorie-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.calorie-content h2 {
     color: var(--accent);
-    margin-bottom: 8px;
+    font-size: clamp(38px, 7vw, 64px);
+    font-weight: 850;
+    letter-spacing: -2px;
+    overflow-wrap: anywhere;
+}
+
+.ring-container {
+    position: relative;
+    width: clamp(110px, 25vw, 180px);
+    aspect-ratio: 1;
+    flex-shrink: 0;
+}
+
+.calorie-ring {
+    width: 100%;
+    height: 100%;
+}
+
+.ring-track,
+.ring-fill {
+    fill: none;
+    stroke-width: 9;
+}
+
+.ring-track {
+    stroke: var(--border);
+}
+
+.ring-fill {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    transition: stroke-dasharray 400ms ease;
+}
+
+.ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring-label strong {
+    color: var(--accent);
+    font-size: clamp(20px, 4vw, 30px);
+}
+
+.ring-label span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* Protein and consistency */
+
+.protein-card h2 {
+    color: var(--protein);
+    font-size: clamp(24px, 5vw, 38px);
+}
+
+.streak-card h2 {
+    color: var(--accent);
+    font-size: clamp(24px, 5vw, 38px);
+}
+
+.streak-label {
+    color: var(--accent);
+    font-size: 12px;
 }
 
 progress {
     width: 100%;
-    height: 12px;
-    accent-color: var(--accent);
+    height: 10px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--border);
 }
+
+progress::-webkit-progress-bar {
+    background: var(--border);
+}
+
+progress::-webkit-progress-value {
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+progress::-moz-progress-bar {
+    background: var(--accent);
+}
+
+#protein-progress::-webkit-progress-value {
+    background: var(--protein);
+}
+
+#protein-progress::-moz-progress-bar {
+    background: var(--protein);
+}
+
+/* Forms */
 
 label {
     display: block;
     margin-bottom: 8px;
     color: var(--muted);
     font-size: 14px;
+    font-weight: 500;
 }
 
-input {
+input,
+select {
     width: 100%;
+    min-width: 0;
     padding: 14px;
     margin-bottom: 16px;
     background: var(--background);
+    color: var(--text);
     border: 1px solid var(--border);
     border-radius: 12px;
-    color: var(--text);
     font-size: 16px;
 }
 
-input:focus {
-    outline: 2px solid var(--accent);
+input::placeholder {
+    color: var(--muted);
 }
 
 button {
     width: 100%;
+    min-height: 44px;
     padding: 14px;
-    border: none;
-    border-radius: 12px;
     background: var(--accent);
-    color: #10291b;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
+    color: var(--accent-text);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-weight: 750;
 }
 
-button:disabled {
-    opacity: 0.5;
-    cursor: wait;
+button:hover:not(:disabled) {
+    opacity: 0.9;
 }
 
 .secondary {
     background: transparent;
-    border: 1px solid var(--border);
     color: var(--accent);
-    margin-top: 8px;
+    border-color: var(--border);
+    margin-top: 10px;
+}
+
+/* Food journal */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    margin: 0;
 }
 
 .food-item {
+    background: var(--surface-alt);
     padding: 16px;
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 16px;
     margin-bottom: 12px;
     overflow-wrap: anywhere;
+}
+
+.food-item:last-child {
+    margin-bottom: 0;
 }
 
 .food-actions {
@@ -158,40 +298,171 @@ button:disabled {
     margin-top: 12px;
 }
 
-.delete-button {
-    background: #402323;
-    color: #ffb4b4;
+.food-actions button {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
 }
+
+.delete-button {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* Bottom navigation */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(950px, calc(100% - 24px));
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    padding: 10px 6px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: 0 8px 30px #00000022;
+    z-index: 100;
+}
+
+.bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 48px;
+    color: var(--muted);
+    font-size: 11px;
+    text-decoration: none;
+    text-align: center;
+}
+
+.bottom-nav a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 750;
+}
+
+.nav-icon {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.nav-add .nav-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: var(--accent);
+    color: var(--accent-text);
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* Status and accessibility */
 
 #status {
     max-width: 1000px;
-    margin: 16px auto;
+    margin: 12px auto;
     padding: 16px 24px;
     color: var(--accent);
     overflow-wrap: anywhere;
 }
 
+#status:empty {
+    display: none;
+}
+
+body:has(#dashboard:not([hidden])) #status:not(:empty) {
+    position: fixed;
+    top: 8px;
+    right: 12px;
+    left: 12px;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    z-index: 200;
+    pointer-events: none;
+}
+
 footer {
     text-align: center;
     color: var(--muted);
-    padding: 24px;
-    font-size: 13px;
+    font-size: 12px;
+    padding: 24px 0;
 }
 
-@media (max-width: 480px) {
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
     main {
-        padding: 16px;
+        padding: 16px 16px 120px;
     }
 
     .card {
         padding: 16px;
+        border-radius: 20px;
     }
 
     .summary {
         gap: 10px;
     }
 
-    header {
-        margin-bottom: 20px;
+    .page-header {
+        margin-bottom: 24px;
+    }
+
+    .brand {
+        font-size: 30px;
+    }
+
+    .calorie-card {
+        gap: 10px;
+    }
+
+    .food-actions {
+        gap: 8px;
+    }
+
+    .bottom-nav a {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 350px) {
+    .calorie-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ring-container {
+        align-self: center;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
     }
 }
