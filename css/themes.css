@@ -1,0 +1,209 @@
+
+/* NutriTrack 2.0 — Universal Theme Engine */
+
+/* 01 — Obsidian Lime (Default) */
+
+:root,
+:root[data-theme="obsidian"] {
+    color-scheme: dark;
+
+    --background: #101210;
+    --surface: #1C201B;
+    --surface-alt: #252B23;
+    --accent: #C6F85A;
+    --accent-text: #101210;
+    --text: #F5F7F2;
+    --muted: #A0A69D;
+    --border: #384032;
+    --protein: #8FD9C0;
+    --goal: #E5C78B;
+    --danger: #FF8585;
+    --danger-bg: #402323;
+}
+
+/* 02 — Emerald Luxury */
+
+:root[data-theme="emerald"] {
+    color-scheme: dark;
+
+    --background: #071C17;
+    --surface: #12362B;
+    --surface-alt: #194437;
+    --accent: #E5C78B;
+    --accent-text: #071C17;
+    --text: #F5F1E8;
+    --muted: #A2BDB0;
+    --border: #356352;
+    --protein: #A5D9BC;
+    --goal: #E5C78B;
+    --danger: #FF9999;
+    --danger-bg: #402323;
+}
+
+/* 03 — Arctic Blue */
+
+:root[data-theme="arctic"] {
+    color-scheme: dark;
+
+    --background: #0B1120;
+    --surface: #162238;
+    --surface-alt: #1D2D47;
+    --accent: #60D5FA;
+    --accent-text: #0B1120;
+    --text: #EDF4FF;
+    --muted: #A5B4CA;
+    --border: #354B68;
+    --protein: #A9A1FF;
+    --goal: #F6C76B;
+    --danger: #FF9999;
+    --danger-bg: #402323;
+}
+
+/* 04 — Organic Sage */
+
+:root[data-theme="sage"] {
+    color-scheme: light;
+
+    --background: #F5F5EC;
+    --surface: #FFFFFF;
+    --surface-alt: #DFE9D7;
+    --accent: #315B42;
+    --accent-text: #FFFFFF;
+    --text: #243B2B;
+    --muted: #536657;
+    --border: #B9C9B7;
+    --protein: #80543A;
+    --goal: #80543A;
+    --danger: #A52121;
+    --danger-bg: #FCE5E5;
+}
+
+/* 05 — Midnight Black */
+
+:root[data-theme="midnight"] {
+    color-scheme: dark;
+
+    --background: #000000;
+    --surface: #151515;
+    --surface-alt: #202020;
+    --accent: #FFFFFF;
+    --accent-text: #000000;
+    --text: #FFFFFF;
+    --muted: #A3A3A3;
+    --border: #393939;
+    --protein: #BDBDBD;
+    --goal: #D4D4D4;
+    --danger: #FF8585;
+    --danger-bg: #402323;
+}
+
+/* 06 — Pure White */
+
+:root[data-theme="white"] {
+    color-scheme: light;
+
+    --background: #FFFFFF;
+    --surface: #F5F5F5;
+    --surface-alt: #EAEAEA;
+    --accent: #111111;
+    --accent-text: #FFFFFF;
+    --text: #111111;
+    --muted: #595959;
+    --border: #C9C9C9;
+    --protein: #525252;
+    --goal: #737373;
+    --danger: #A52121;
+    --danger-bg: #FCE5E5;
+}
+
+/* 07 — Crimson Red */
+
+:root[data-theme="crimson"] {
+    color-scheme: dark;
+
+    --background: #0D0809;
+    --surface: #201315;
+    --surface-alt: #301B1E;
+    --accent: #FF4545;
+    --accent-text: #0D0809;
+    --text: #FFFFFF;
+    --muted: #C0A5A5;
+    --border: #593236;
+    --protein: #FFAB91;
+    --goal: #E5C78B;
+    --danger: #FFB4B4;
+    --danger-bg: #492326;
+}
+
+/* Universal design tokens */
+
+:root {
+    --radius-small: 10px;
+    --radius-medium: 16px;
+    --radius-large: 24px;
+    --transition: 180ms ease;
+    --font: system-ui, -apple-system, BlinkMacSystemFont,
+            "Segoe UI", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font);
+    transition: background-color var(--transition),
+                color var(--transition);
+}
+
+a {
+    color: var(--accent);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+progress {
+    accent-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#101210">
+
+    <title>NutriTrack | Settings</title>
+
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/settings.css">
+
+    <script type="module" src="js/theme.js"></script>
+</head>
+<body>
+
+<main class="settings-page">
+
+    <header class="page-header">
+
+        <div>
+            <a href="dashboard.html" class="brand">
+                NutriTrack.
+            </a>
+
+            <p class="muted">
+                Your personal nutrition space
+            </p>
+        </div>
+
+        <a href="dashboard.html" class="outline-button">
+            Dashboard
+        </a>
+
+    </header>
+
+    <section class="intro">
+
+        <p class="eyebrow">PERSONALIZATION</p>
+
+        <h1>Appearance</h1>
+
+        <p class="muted">
+            Make NutriTrack yours. Choose a theme
+            that matches your lifestyle.
+        </p>
+
+    </section>
+
+    <section class="settings-card">
+
+        <h2>Choose your theme</h2>
+
+        <p class="muted">
+            All seven themes are currently free.
+        </p>
+
+        <div id="theme-grid"
+             class="theme-grid"
+             role="group"
+             aria-label="Available themes">
+        </div>
+
+    </section>
+
+    <section class="settings-card">
+
+        <h2>System appearance</h2>
+
+        <p class="muted">
+            Automatically switch between Midnight Black
+            and Pure White based on your device settings.
+        </p>
+
+        <button id="system-theme"
+                class="outline-button"
+                type="button"
+                aria-pressed="false">
+            Follow system appearance
+        </button>
+
+    </section>
+
+    <section class="settings-card">
+
+        <h2>Live preview</h2>
+
+        <p class="muted">Sample nutrition data</p>
+
+        <div class="preview-grid">
+
+            <article class="preview-card">
+                <p class="muted">Calories</p>
+                <strong>1,850</strong>
+
+                <progress value="1850" max="2500">
+                </progress>
+
+                <p class="muted">2,500 kcal target</p>
+            </article>
+
+            <article class="preview-card">
+                <p class="muted">Protein</p>
+                <strong>124 g</strong>
+
+                <progress value="124" max="160">
+                </progress>
+
+                <p class="muted">160 g target</p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="settings-card">
+
+        <h2>Reset appearance</h2>
+
+        <p class="muted">
+            Restore the original Obsidian Lime theme.
+            Your nutrition records will not be affected.
+        </p>
+
+        <button id="reset-theme"
+                class="outline-button"
+                type="button">
+            Restore default theme
+        </button>
+
+    </section>
+
+    <p id="theme-status"
+       role="status"
+       aria-live="polite">
+    </p>
+
+    <nav class="navigation"
+         aria-label="Main navigation">
+
+        <a href="dashboard.html">Dashboard</a>
+
+        <a href="login.html">Account</a>
+
+        <a href="settings.html"
+           aria-current="page">
+            Settings
+        </a>
+
+    </nav>
+
+    <footer>
+        NutriTrack 2.0 &copy; 2026
+    </footer>
+
+</main>
+
+<script type="module" src="js/settings.js"></script>
+
+</body>
+</html>
