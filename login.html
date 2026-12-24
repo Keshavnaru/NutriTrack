@@ -1,68 +1,212 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#091711" />
+
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#101210">
+
     <title>NutriTrack | Account</title>
-    <link rel="stylesheet" href="css/auth.css" />
-  </head>
-  <body>
-    <main class="auth-card">
-      <div class="brand">NutriTrack.</div>
-      <p class="tagline">Fuel your body. Track your progress.</p>
 
-      <h1 id="heading">Welcome back</h1>
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/auth.css">
 
-      <form id="auth-form">
-        <label for="email">Email address</label>
-        <input
-          id="email"
-          type="email"
-          autocomplete="email"
-          placeholder="you@example.com"
-          required
-        />
+    <script type="module" src="js/theme.js"></script>
+</head>
 
-        <label for="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          autocomplete="current-password"
-          placeholder="Enter your password"
-          required
-        />
+<body>
 
-        <button id="submit" type="submit">Sign in</button>
-      </form>
+<main class="auth-layout">
 
-      <button id="toggle" class="secondary">Create an account</button>
+    <section class="brand-panel">
 
-      <button id="refresh" class="secondary" hidden>
-        Check approval status
-      </button>
+        <header class="brand-header">
+            <a href="dashboard.html" class="brand">
+                nutritrack.
+            </a>
 
-      <button id="logout" class="secondary" hidden>Sign out</button>
+            <a href="settings.html" class="outline-link">
+                Appearance
+            </a>
+        </header>
 
-      <p id="message" role="status" aria-live="polite"></p>
-      <section id="device-panel" hidden>
-        <h2>Authorized devices</h2>
+        <div class="brand-content">
 
-        <p class="tagline">
-          Manage which sessions can access your nutrition journal.
-        </p>
+            <p class="eyebrow">
+                YOUR NUTRITION. YOUR JOURNEY.
+            </p>
 
-        <div id="device-list"></div>
+            <h1>Fuel your potential.</h1>
 
-        <button id="refresh-devices" class="secondary">Refresh devices</button>
-      </section>
+            <p class="brand-description">
+                Track your nutrition. Build healthier
+                habits. Make every day count.
+            </p>
 
-      <footer>
-        NutriTrack &copy; 2026<br />
-        Private nutrition tracking.
-      </footer>
-    </main>
+            <div class="demo-card">
 
-    <script type="module" src="js/login.js"></script>
-  </body>
+                <p class="tagline">
+                    Sample daily nutrition
+                </p>
+
+                <div class="demo-grid">
+
+                    <article>
+                        <span>Calories</span>
+                        <strong>1,850</strong>
+                        <progress value="1850"
+                                  max="2500">
+                        </progress>
+                    </article>
+
+                    <article>
+                        <span>Protein</span>
+                        <strong>124 g</strong>
+                        <progress value="124"
+                                  max="160">
+                        </progress>
+                    </article>
+
+                </div>
+
+            </div>
+
+            <div class="feature-list">
+
+                <p>✓ Personal nutrition journal</p>
+                <p>✓ Cloud-connected records</p>
+                <p>✓ Seven customizable themes</p>
+                <p>✓ Session authorization</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="auth-panel">
+
+        <div class="auth-card">
+
+            <p class="eyebrow">YOUR ACCOUNT</p>
+
+            <h2 id="heading">Welcome back</h2>
+
+            <p id="auth-description" class="tagline">
+                Sign in to your personal nutrition space.
+            </p>
+
+            <form id="auth-form">
+
+                <label for="email">Email address</label>
+
+                <input id="email"
+                       type="email"
+                       autocomplete="email"
+                       placeholder="you@example.com"
+                       maxlength="254"
+                       required>
+
+                <label for="password">Password</label>
+
+                <div class="password-field">
+
+                    <input id="password"
+                           type="password"
+                           autocomplete="current-password"
+                           placeholder="Enter your password"
+                           required>
+
+                    <button id="show-password"
+                            class="password-toggle"
+                            type="button"
+                            aria-pressed="false">
+                        Show
+                    </button>
+
+                </div>
+
+                <p id="password-hint"
+                   class="tagline"
+                   hidden>
+                    Use at least 12 characters.
+                </p>
+
+                <button id="submit" type="submit">
+                    Sign in
+                </button>
+
+            </form>
+
+            <button id="toggle"
+                    type="button"
+                    class="secondary">
+                Create an account
+            </button>
+
+            <a id="open-dashboard"
+               class="primary-link"
+               href="dashboard.html"
+               hidden>
+                Open nutrition dashboard
+            </a>
+
+            <button id="refresh"
+                    type="button"
+                    class="secondary"
+                    hidden>
+                Check approval status
+            </button>
+
+            <p id="message"
+               role="status"
+               aria-live="polite">
+            </p>
+
+            <section id="device-panel" hidden>
+
+                <h3>Authorized devices</h3>
+
+                <p class="tagline">
+                    Manage the browser sessions that
+                    can access your nutrition journal.
+                </p>
+
+                <div id="device-list"></div>
+
+                <button id="refresh-devices"
+                        class="secondary"
+                        type="button">
+                    Refresh devices
+                </button>
+
+            </section>
+
+            <button id="logout"
+                    type="button"
+                    class="danger"
+                    hidden>
+                Sign out
+            </button>
+
+            <div class="security-note">
+                Protected by session authorization
+            </div>
+
+        </div>
+
+        <footer>
+            NutriTrack 2.0 &copy; 2026
+        </footer>
+
+    </section>
+
+</main>
+
+<script type="module" src="js/login.js"></script>
+
+</body>
 </html>
